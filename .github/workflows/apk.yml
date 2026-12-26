@@ -19,6 +19,8 @@ jobs:
           sudo tar xz -C /usr/local bin/glslang bin/glslangValidator
     - name: Zip ac
       run: unzip -q "$(ls *.zip | head -1)"
+    - name: libpng duzelt
+      run: sed -i -e '/LOCAL_MODULE := libpng/,/PREBUILT_STATIC_LIBRARY/d' -e 's/ libpng libjpeg/ libjpeg/' MultiCraft-main/Android/native/jni/Android.mk
     - name: Derle
       run: cd MultiCraft-main/Android && bash gradlew assembleRelease
     - name: Imzala
